@@ -1,5 +1,6 @@
 import "./ui.css";
 import * as T from "three";
+import { inject } from "@vercel/analytics";
 import { cast } from "./cast";
 import { snack } from "./motion";
 import { laboratory } from "./lab";
@@ -8,6 +9,10 @@ import { world } from "./world";
 import { Soundscape } from "./audio";
 import { interfaceFor } from "./ui";
 import { V } from "./form";
+
+// Initialize Vercel Web Analytics
+inject();
+
 async function start() {
   const args = new URLSearchParams(location.search),
     lab = args.has("lab"),
