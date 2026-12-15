@@ -10,12 +10,8 @@ import {cast} from './cast'
 const [K,D]=await Promise.all([cast('Kai'),cast('Pip')])
 const kai=K.root,pip=D.root
 scene.add(kai,pip);kai.position.x=.54;pip.position.x=-.48
-K.face();D.face(0,0,.8,.8)
-function render(y=0,n=0){
- kai.rotation.y=pip.rotation.y=y
- const at=[new T.Vector3(0,.794,0),new T.Vector3(.54,1.433,0),new T.Vector3(-.48,.5,0).add(new T.Vector3(0,0,.273).applyAxisAngle(new T.Vector3(0,1,0),y))][n]
- camera.position.copy(at).add(new T.Vector3(0,.04,[3.4,.92,1][n]));camera.lookAt(at)
- renderer.render(scene,camera)
-}
-render()
-Object.assign(window,{ready:true,render})
+import {snack} from './motion'
+import {laboratory} from './lab'
+kai.position.x=pip.position.x=0
+const fruit=snack(K)
+laboratory(scene,camera,renderer,K,D,fruit,sun)

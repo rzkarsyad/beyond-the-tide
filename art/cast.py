@@ -130,19 +130,21 @@ def explorer():
     tint('c85d48',np.exp(-((u-68)/35)**2-((y-1400)/23)**2)*S(z/68)*.56)
     tint('b76647',S((u-111)/24)*S((y-1330)/58))
     tint('9a482d',S((y-1220)/39)*S((1326-y)/46))
+    boundary = np.interp(y,[495,618,687,805,876,969,1024,1070,1160],[185,185,182,171,158,150,142,136,136])
+    limb=(u>boundary)&(y>511)
     for s,l in sides:
         side=(s*x>0)
-        leg=side*S((795-y)/100)*S((190-u)/26)
+        leg=side*S((864-y)/154)*(~limb)
         weight('thigh'+l,leg);weight('knee'+l,leg*S((477-y)/101))
         weight('ankle'+l,leg*S((120-y)/63));weight('toe'+l,leg*S((z-81)/57)*S((110-y)/45))
-        arm=side*S((u-134)/45)*S((y-496)/32)*S((1292-y)/50)
+        arm=side*limb*(1-S((y-1012)/133)*(1-S((u-132)/49)))*S((1292-y)/50)
         weight('collar'+l,side*S((u-45)/130)*S((y-1090)/121)*S((1270-y)/27))
         weight('arm'+l,arm*S((1265-y)/91));weight('elbow'+l,arm*S((972-y)/94));weight('wrist'+l,arm*S((726-y)/74))
         for i,(lo,hi,h) in enumerate([(43,88,60),(20,48,71),(-1,20,78),(-23,-1,73),(-55,-23,58)]):
             m=arm*((u<222)&(z>26) if not i else (z>=lo)&(z<hi)&~((u<222)&(z>26)&(y>578)))
             for j,t in enumerate([0,.44,.75]):
                 weight(f'd{i}{j}'+l,m*S(((653 if not i else 615)-t*h-y+9)/18))
-    limb=(u>176)|( (u>145)&(y>600)&(y<1050) )
+
     tint('2a608e',((y>520)&(y<905)&(~limb)))
     tint('174065',((y<890)&(y>849)&(~limb)))
     tint('f8e1ad',((y>=889)&(y<1244)&(u<146))|((y>=1058)&(y<1258)))
