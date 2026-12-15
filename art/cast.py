@@ -39,6 +39,9 @@ def extract(count,sigma=.62):
     trimesh.repair.fix_normals(mesh)
     mesh=mesh.split(only_watertight=False)
     mesh=max(mesh,key=lambda p:len(p.faces))
+    if mesh.volume<0:mesh.invert()
+    assert mesh.volume>0 and mesh.is_winding_consistent
+    mesh=trimesh.Trimesh(mesh.vertices.copy(),mesh.faces.copy(),process=False)
     print(len(mesh.vertices),len(mesh.faces),'closed',mesh.is_watertight, 'euler',mesh.euler_number,flush=True)
     x,y,z=mesh.vertices.T;u=abs(x)
     w=np.zeros((len(x),len(bones)));c=np.zeros((len(x),3))

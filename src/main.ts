@@ -6,10 +6,16 @@ renderer.setSize(innerWidth,innerHeight)
 const sun=new T.DirectionalLight(0xffedd6,2.1)
 sun.position.set(4,6,4);scene.add(sun,new T.HemisphereLight(0xfffaff,0xc5bbbc,1.81))
 scene.background=new T.Color(0x96acb5)
-const load=new GLTFLoader()
-const [kai,pip]=await Promise.all(['Kai','Pip'].map(async name=>(await load.loadAsync('./'+name+'.glb')).scene))
+import {cast} from './cast'
+const [K,D]=await Promise.all([cast('Kai'),cast('Pip')])
+const kai=K.root,pip=D.root
 scene.add(kai,pip);kai.position.x=.54;pip.position.x=-.48
-scene.traverse((m:any)=>{if(m.isSkinnedMesh){m.frustumCulled=false;m.material.vertexColors=false}})
-camera.position.set(0,1,3.4);camera.lookAt(0,.794,0)
-renderer.render(scene,camera)
-Object.assign(window,{ready:true,render:(y:number)=>{kai.rotation.y=pip.rotation.y=y;renderer.render(scene,camera)}})
+K.face();D.face(0,0,.8,.8)
+function render(y=0,n=0){
+ kai.rotation.y=pip.rotation.y=y
+ const at=[new T.Vector3(0,.794,0),new T.Vector3(.54,1.433,0),new T.Vector3(-.48,.5,0).add(new T.Vector3(0,0,.273).applyAxisAngle(new T.Vector3(0,1,0),y))][n]
+ camera.position.copy(at).add(new T.Vector3(0,.04,[3.4,.92,1][n]));camera.lookAt(at)
+ renderer.render(scene,camera)
+}
+render()
+Object.assign(window,{ready:true,render})
