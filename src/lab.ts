@@ -151,7 +151,7 @@ export function laboratory(
     };
     const wet = ["Tread", "Swim", "Dive"].includes(A);
     K.root.position.set(
-      0,
+      A === "Paddle" ? 0.46 : 0,
       A === "Jump" ? Math.max(0, 1.96 * (k - 0.185) * (0.69 - k) * 3.3) : 0,
       0,
     );

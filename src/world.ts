@@ -140,7 +140,7 @@ export function world(
         }
       : g.frame();
     if (seat) {
-      K.root.position.copy(boat.localToWorld(V(0.235, 0.006, -0.32)));
+      K.root.position.copy(boat.localToWorld(V(title ? 0.235 : 0.61, 0.006, -0.32)));
       D.root.position.copy(boat.localToWorld(V(-0.49, 0.005, -0.04)));
       K.root.quaternion.copy(boat.quaternion);
       D.root.quaternion.copy(boat.quaternion);
