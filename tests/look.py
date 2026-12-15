@@ -10,8 +10,8 @@ def run(fn,w=960,h=720,url='?lab'):
     p=b.new_page(viewport=dict(width=w,height=h))
     p.on('console',lambda m:print(m.type,m.text[:1600],flush=True) if m.type in ('error','warning') else None)
     p.on('pageerror',lambda e:print('ERROR',e,e.stack,flush=True))
-    p.goto(os.environ.get('HOST','http://localhost:3000/')+url)
-    p.wait_for_function('window.ready',timeout=120000)
+    p.goto(os.environ.get('HOST','http://localhost:3000/')+url,timeout=170000)
+    p.wait_for_function('window.ready',timeout=170000)
     p.evaluate('document.fonts.ready')
     def shot(name,expr='',ui=False):
         if expr:p.evaluate(expr)

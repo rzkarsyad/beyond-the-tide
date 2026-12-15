@@ -6,7 +6,9 @@
  "scripts": {
   "dev": "vite",
   "build": "tsc --noEmit && vite build",
-  "preview": "vite preview"
+  "preview": "vite preview",
+  "test": "esbuild tests/route.mjs tests/stress.mjs --bundle --platform=node --outdir=.tests --out-extension:.js=.cjs && node .tests/route.cjs && node .tests/stress.cjs",
+  "offline": "npm run build && python3 art/standalone.py"
  },
  "dependencies": {
   "@fontsource/cinzel": "^5.3.1",
@@ -16,6 +18,8 @@
  },
  "devDependencies": {
   "@types/three": "0.180.0",
+  "esbuild": "^0.28.2",
+  "prettier": "^3.10.3",
   "typescript": "5",
   "vite": "7"
  }
