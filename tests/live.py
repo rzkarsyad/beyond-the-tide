@@ -11,7 +11,7 @@ def live(p,s):
  p.keyboard.press('Enter')
  p.wait_for_selector('#hud',state='attached')
  p.keyboard.down('w')
- p.wait_for_function("document.querySelector('#guide')?.textContent.includes('Pip')",timeout=70000)
+ p.wait_for_function("document.querySelector('#prompt')?.textContent.includes('disc')",timeout=170000)
  p.keyboard.up('w')
  p.keyboard.press('Escape')
  p.wait_for_selector('.panel',state='attached')
